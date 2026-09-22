@@ -180,6 +180,3 @@ This work is the first of three individual projects in AMS 598: Big Data Analysi
 ## Author
 
 Kai Li.
-Ph.D. Candidate in Applied Mathematics and Statistics, Stony Brook University  
-[kai.li@stonybrook.edu](mailto:kai.li@stonybrook.edu) · [garylikai.github.io](https://garylikai.github.io/)
-
