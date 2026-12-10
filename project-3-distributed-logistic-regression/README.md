@@ -11,8 +11,9 @@ The implementation assigns one partition to each Message Passing Interface (MPI)
 | `project3.py` | Python program implementing consensus ADMM with NumPy and mpi4py. |
 | `project3.slurm` | Slurm submission script for running the analysis on SeaWulf. |
 | `README.md` | Project overview and reproduction instructions. |
+| `report.pdf` | Final report summarizing the methods, results, and conclusions. |
 
-Course-provided data, assignment instructions, the submission report, and raw Slurm output files are not included in the repository.
+Course-provided data, assignment instructions, raw Slurm output files, and local environment files are not redistributed in this repository.
 
 ## Data and fixed settings
 
@@ -203,7 +204,7 @@ The largest positive slopes were for `x4` and `x24`; `x2` had the most negative 
 
 ## Course context
 
-This work is the third and final individual project in AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. It completes the Scalable Statistical Computing on SeaWulf portfolio, alongside large-scale regression inference and parallel PageRank.
+This work is the third and final individual project completed for AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. See the [course portfolio](../README.md) for an overview of all three projects.
 
 ## Author
 

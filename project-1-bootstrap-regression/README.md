@@ -11,8 +11,9 @@ The implementation emphasizes reproducible large-scale statistical computing thr
 | `project1.py` | Python program implementing the three regression-inference workflows. |
 | `project1.slurm` | Slurm submission script for running the analysis on SeaWulf. |
 | `README.md` | Project overview and reproduction instructions. |
+| `report.pdf` | Final report summarizing the methods, results, and conclusions. |
 
-Course-provided data, assignment instructions, Slurm output files, and local environment files are not included in the repository.
+Course-provided data, assignment instructions, raw Slurm output files, and local environment files are not redistributed in this repository.
 
 ## Data and fixed settings
 
@@ -71,7 +72,7 @@ The Slurm job requests one task with five CPUs. GNU Parallel starts five Python 
 
 - `anaconda/3`
 - `slurm`
-- GNU Parallel
+- `gnu-parallel/6.0` (GNU Parallel)
 
 ### Python packages
 
@@ -83,13 +84,13 @@ The Slurm job requests one task with five CPUs. GNU Parallel starts five Python 
 
 ## One-time Python environment setup
 
-Log in to a SeaWulf login node and run:
+Log in to a SeaWulf login node. Replace `YOUR_COURSE_DIRECTORY` with your assigned directory in the course workspace, then run:
 
 ```bash
 module load anaconda/3
 
-python -m venv /gpfs/projects/AMS598/class2026/kai_li/project1_env
-source /gpfs/projects/AMS598/class2026/kai_li/project1_env/bin/activate
+python -m venv /gpfs/projects/AMS598/class2026/YOUR_COURSE_DIRECTORY/project1_env
+source /gpfs/projects/AMS598/class2026/YOUR_COURSE_DIRECTORY/project1_env/bin/activate
 
 python -m pip install --only-binary=:all: \
   numpy==1.26.4 \
@@ -101,6 +102,8 @@ python -c "import numpy, pandas, scipy, statsmodels; print('Packages available')
 deactivate
 ```
 
+Update the virtual-environment activation line in `project1.slurm` to use your own environment path. Adjust `DATA_DIR` in `project1.py` if you store the data in another location.
+
 The `--only-binary=:all:` option requires precompiled packages and prevents `pip` from attempting a source build with SeaWulf's older system compiler.
 
 ## Submit the analysis
@@ -108,13 +111,13 @@ The `--only-binary=:all:` option requires precompiled packages and prevents `pip
 Connect through a Milan login node:
 
 ```bash
-ssh kaili1@milan.seawulf.stonybrook.edu
+ssh YOUR_NETID@milan.seawulf.stonybrook.edu
 ```
 
-Enter the submission directory and submit the job:
+Replace `YOUR_NETID` with your SeaWulf login and `YOUR_COURSE_DIRECTORY` with your assigned course directory. Place `project1.py` and `project1.slurm` in the same directory and submit the job:
 
 ```bash
-cd /gpfs/projects/AMS598/projects2026_submission/kai_li/project1_submission
+cd /gpfs/projects/AMS598/projects2026_submission/YOUR_COURSE_DIRECTORY/project1_submission
 module load slurm
 sbatch project1.slurm
 ```
@@ -136,7 +139,7 @@ cd "$SLURM_SUBMIT_DIR"
 After `sbatch` reports a job ID, check the job queue:
 
 ```bash
-squeue -u kaili1
+squeue -u "$USER"
 ```
 
 For example, if the job ID is `123456`, monitor the output with:
@@ -175,7 +178,7 @@ These interval-width comparisons are descriptive for this dataset. Shorter inter
 
 ## Course context
 
-This work is the first of three individual projects in AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. The larger course portfolio is maintained as an ongoing project, while this directory documents the completed first component.
+This work is the first of three individual projects completed for AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. See the [course portfolio](../README.md) for an overview of all three projects.
 
 ## Author
 

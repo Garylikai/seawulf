@@ -11,8 +11,9 @@ The implementation emphasizes reproducible parallel computing through explicit r
 | `project2.py` | Python program implementing parallel PageRank with NumPy and mpi4py. |
 | `project2.slurm` | Slurm submission script for running the analysis on SeaWulf. |
 | `README.md` | Project overview and reproduction instructions. |
+| `report.pdf` | Final report summarizing the methods, results, and conclusions. |
 
-Course-provided data, assignment instructions, Slurm output files, and local environment files are not included in the repository.
+Course-provided data, assignment instructions, raw Slurm output files, and local environment files are not redistributed in this repository.
 
 ## Data and fixed settings
 
@@ -103,13 +104,13 @@ The Slurm script loads both modules again so that the compute-node processes use
 Connect through a Milan login node:
 
 ```bash
-ssh kaili1@milan.seawulf.stonybrook.edu
+ssh YOUR_NETID@milan.seawulf.stonybrook.edu
 ```
 
-Place the repository files in the submission directory, then submit the job:
+Replace `YOUR_NETID` with your SeaWulf login and `YOUR_COURSE_DIRECTORY` with your assigned course directory. Place `project2.py` and `project2.slurm` in the submission directory, then submit the job:
 
 ```bash
-cd /gpfs/projects/AMS598/projects2026_submission/kai_li/project2_submission
+cd /gpfs/projects/AMS598/projects2026_submission/YOUR_COURSE_DIRECTORY/project2_submission
 module load slurm
 sbatch project2.slurm
 ```
@@ -133,7 +134,7 @@ cd "$SLURM_SUBMIT_DIR"
 After `sbatch` reports a job ID, check the job queue:
 
 ```bash
-squeue -u kaili1
+squeue -u "$USER"
 ```
 
 For example, if the job ID is `123456`, monitor the output with:
@@ -200,9 +201,8 @@ These results describe the ranking after the four updates required by the assign
 
 ## Course context
 
-This work is the second of three individual projects in AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. The larger course portfolio is maintained as an ongoing project, while this directory documents the completed second component.
+This work is the second of three individual projects completed for AMS 598: Big Data Analysis at Stony Brook University, Fall 2026. See the [course portfolio](../README.md) for an overview of all three projects.
 
 ## Author
 
 Kai Li.
-
