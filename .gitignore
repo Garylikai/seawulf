@@ -1,0 +1,16 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+project1_env/
+
+# Slurm output and temporary numeric chunks
+*.out
+project2_work/
+*.npy
+
+# Course-provided datasets
+data_*.csv
+data[0-9]*.txt
+project3_data_part*.csv
